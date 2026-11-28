@@ -57,6 +57,7 @@ p{margin:0}
 .fld input::placeholder,.fld textarea::placeholder{color:var(--mute)}
 .fld textarea{min-height:170px;resize:vertical;line-height:1.55}
 .fld textarea.short{min-height:96px}
+.fld textarea.oneline{min-height:0;resize:none;overflow:hidden;line-height:1.5}
 .fld .help+input,.fld .help+textarea{margin-top:2px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{font:inherit;font-size:.9rem;font-weight:400;color:var(--text);background:var(--field);border:1px solid var(--line);border-radius:999px;min-height:44px;padding:0 18px;cursor:pointer;transition:border-color .15s,background .15s}
@@ -173,13 +174,9 @@ footer{text-align:center;color:var(--mute);font-size:.8rem;padding:20px 0 40px;f
             <input id="address" placeholder="Start typing the address" autocomplete="off" spellcheck="false">
           </div>
         </div>
-        <div class="fld">
+        <div class="fld full">
           <label for="ptype">Property Type</label>
-          <select id="ptype"><option value="">Select</option><option>Single-Family Home</option><option>Condo or Townhome</option><option>New Construction</option><option>Cabin</option><option>Farmhouse</option><option>Land</option><option>Other</option></select>
-        </div>
-        <div class="fld" id="fPtypeOther" hidden>
-          <label for="ptypeOther">What Kind of Property?</label>
-          <input id="ptypeOther" placeholder="A-frame, duplex, mobile home...">
+          <textarea id="ptype" class="oneline" rows="1" placeholder="Single-Family Home, Condo or Townhome, New Construction, Cabin, Farmhouse, Land..."></textarea>
         </div>
       </div>
 
@@ -364,16 +361,19 @@ function radios(groupId, sel, toggle) {
 }
 $('tone').addEventListener('change', () => { const other = $('tone').value === 'Describe My Style'; $('fToneOther').hidden = !other; if (other) $('toneOther').focus(); });
 radios('sendBy', '.chip', false);
+const ptypeGrow = () => { const t = $('ptype'); t.style.height = 'auto'; t.style.height = (t.value ? t.scrollHeight : Math.max(t.scrollHeight, 0)) + 2 + 'px'; };
+$('ptype').addEventListener('input', ptypeGrow);
+$('ptype').addEventListener('keydown', e => { if (e.key === 'Enter') e.preventDefault(); });
+window.addEventListener('resize', ptypeGrow); ptypeGrow();
 $('sendBy').addEventListener('click', () => {
   const email = picked('sendBy', '.chip') === 'email', c = $('contact');
   c.type = email ? 'email' : 'tel'; c.inputMode = email ? 'email' : 'tel'; c.autocomplete = email ? 'email' : 'tel';
   c.placeholder = email ? 'you@example.com' : '(865) 555-0123'; c.value = ''; c.focus();
 });
-$('ptype').addEventListener('change', () => { const other = $('ptype').value === 'Other'; $('fPtypeOther').hidden = !other; if (other) $('ptypeOther').focus(); });
 const picked = (groupId, sel) => { const b = $(groupId).querySelector(sel + '[aria-checked="true"]'); return b ? (b.dataset.v || b.textContent.trim()) : ''; };
 function collect() {
   const v = id => $(id).value.trim();
-  return { address: v('address'), property_type: v('ptype') === 'Other' ? (v('ptypeOther') || 'Other') : v('ptype'), 
+  return { address: v('address'), property_type: v('ptype'), 
     agent: v('agent'),
     features: v('feats') ? [v('feats')] : [],
     area: v('area'), day_to_day: v('daily'), extra: v('extra'), tone: v('tone') === 'Describe My Style' ? (v('toneOther') || '') : v('tone'),
