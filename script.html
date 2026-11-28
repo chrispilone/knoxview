@@ -150,14 +150,6 @@ footer{text-align:center;color:var(--mute);font-size:.8rem;padding:20px 0 40px;f
       <div class="fgrid">
         <div class="fld" id="fAgent"><label for="agent">Your Name</label><input id="agent" placeholder="Sarah Collins" autocomplete="name"></div>
         <div class="fld"><label for="brokerage">Brokerage <small>Optional</small></label><input id="brokerage" placeholder="Smoky Mountain Realty" autocomplete="organization"></div>
-        <div class="fld full" id="fContact">
-          <label id="sendLbl">Where Should We Send Your Script?</label>
-          <div class="chips" id="sendBy" role="radiogroup" aria-labelledby="sendLbl">
-            <button type="button" class="chip" role="radio" aria-checked="true" data-v="email">Email</button>
-            <button type="button" class="chip" role="radio" aria-checked="false" data-v="text">Text Message</button>
-          </div>
-          <input id="contact" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" aria-labelledby="sendLbl">
-        </div>
       </div>
 
       <span class="sec-label" style="margin-top:30px">The Property</span>
@@ -219,6 +211,18 @@ footer{text-align:center;color:var(--mute);font-size:.8rem;padding:20px 0 40px;f
           <label for="sig">A Line You Always Say at Showings <small>Optional</small></label>
           <p class="help">Your catchphrase or sign-off. We'll work it in so it sounds like you.</p>
           <input id="sig" placeholder="Come see it before someone else does">
+        </div>
+      </div>
+
+      <span class="sec-label" style="margin-top:30px">Get Your Script</span>
+      <div class="fgrid">
+        <div class="fld full" id="fContact">
+          <label id="sendLbl">Where Should We Send Your Script?</label>
+          <div class="chips" id="sendBy" role="radiogroup" aria-labelledby="sendLbl">
+            <button type="button" class="chip" role="radio" aria-checked="true" data-v="email">Email</button>
+            <button type="button" class="chip" role="radio" aria-checked="false" data-v="text">Text Message</button>
+          </div>
+          <input id="contact" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" aria-labelledby="sendLbl">
         </div>
       </div>
 
@@ -418,7 +422,7 @@ $('f').addEventListener('submit', async e => {
   $('fContact').classList.toggle('err', !okContact);
   $('fFeat').classList.toggle('err', !d.features.length);
   if (!d.agent || !okContact || !d.address || !d.features.length) {
-    $('err').textContent = !d.agent ? 'Add your name.' : !okContact ? (d.send_by === 'email' ? 'Add a valid email so we can send your script.' : 'Add a valid phone number so we can send your script.') : 'Add the address and at least one standout feature.';
+    $('err').textContent = !d.agent ? 'Add your name.' : !d.address || !d.features.length ? 'Add the address and at least one standout feature.' : d.send_by === 'email' ? 'Add a valid email so we can send your script.' : 'Add a valid phone number so we can send your script.';
     $('err').hidden = false; return;
   }
   $('err').hidden = true;
