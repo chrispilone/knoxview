@@ -56,6 +56,18 @@ p{margin:0}
 .fld select option{background:#0d1726;color:var(--text)}
 .fld input::placeholder,.fld textarea::placeholder{color:var(--mute)}
 .fld textarea{min-height:170px;resize:vertical;line-height:1.55}
+.fld textarea.short{min-height:96px}
+.fld .help+input,.fld .help+textarea{margin-top:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-size:.9rem;font-weight:400;color:var(--text);background:var(--field);border:1px solid var(--line);border-radius:999px;min-height:44px;padding:0 18px;cursor:pointer;transition:border-color .15s,background .15s}
+.chip:hover,.tonecard:hover{border-color:rgba(140,166,204,.45)}
+.chip[aria-checked="true"]{background:rgba(140,166,204,.16);border-color:var(--accent);font-weight:600}
+.tones{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tonecard{font:inherit;text-align:left;color:var(--text);background:var(--field);border:1px solid var(--line);border-radius:12px;padding:14px 16px;cursor:pointer;display:grid;gap:2px;transition:border-color .15s,background .15s}
+.tonecard b{font-weight:600;font-size:.98rem}
+.tonecard span{font-size:.84rem;font-weight:300;color:var(--soft)}
+.tonecard[aria-checked="true"]{background:rgba(140,166,204,.16);border-color:var(--accent)}
+.chip:focus-visible,.tonecard:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .fld input:focus,.fld textarea:focus,.fld select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(140,166,204,.18)}
 .fld.err input,.fld.err textarea{border-color:#e07a6e}
 .addr{position:relative}
@@ -117,6 +129,7 @@ footer{text-align:center;color:var(--mute);font-size:.8rem;padding:20px 0 40px;f
   .fgrid.three .sq{grid-column:1/-1}
   .fgrid.three .fld:has(#price){grid-column:auto}
   .btn{width:100%}
+  .tones{grid-template-columns:1fr}
   .actions{grid-template-columns:1fr 1fr}
   .lines li{font-size:1rem;padding:13px 14px}
 }
@@ -142,6 +155,17 @@ footer{text-align:center;color:var(--mute);font-size:.8rem;padding:20px 0 40px;f
             <input id="address" placeholder="Start typing the address" autocomplete="off" spellcheck="false">
           </div>
         </div>
+        <div class="fld full">
+          <label id="ptypeLbl">Property Type</label>
+          <div class="chips" id="ptype" role="radiogroup" aria-labelledby="ptypeLbl">
+            <button type="button" class="chip" role="radio" aria-checked="false">Single-Family Home</button>
+            <button type="button" class="chip" role="radio" aria-checked="false">Cabin</button>
+            <button type="button" class="chip" role="radio" aria-checked="false">Condo or Townhome</button>
+            <button type="button" class="chip" role="radio" aria-checked="false">New Construction</button>
+            <button type="button" class="chip" role="radio" aria-checked="false">Land</button>
+            <button type="button" class="chip" role="radio" aria-checked="false">Other</button>
+          </div>
+        </div>
       </div>
       <div class="fgrid three">
         <div class="fld"><label for="beds">Bedrooms</label>
@@ -159,11 +183,46 @@ footer{text-align:center;color:var(--mute);font-size:.8rem;padding:20px 0 40px;f
         <div class="fld"><label for="brokerage">Brokerage</label><input id="brokerage" placeholder="Smoky Mountain Realty" autocomplete="organization"></div>
       </div>
 
-      <span class="sec-label" style="margin-top:30px">Tell Us About the Home</span>
+      <span class="sec-label" style="margin-top:30px">What Makes It Stand Out</span>
       <div class="fgrid">
-        <div class="fld full" id="fRamble">
-          <textarea id="ramble" placeholder="Just talk it out. Favorite rooms, updates, the yard, the views, the neighborhood. Messy is fine."></textarea>
+        <div class="fld full" id="fFeat">
+          <label for="feat1">Top 3 Things You'd Show Someone First</label>
+          <p class="help">Put your strongest one first. It's usually the hook.</p>
+          <input id="feat1" placeholder="1. The view from the back deck">
+          <input id="feat2" placeholder="2. Optional">
+          <input id="feat3" placeholder="3. Optional">
+        </div>
+        <div class="fld full">
+          <label for="area">What's Great About Where It Sits? <small>Optional</small></label>
+          <p class="help">Nearby spots, drive times, what the area is known for.</p>
+          <textarea id="area" class="short" placeholder="10 minutes to downtown Gatlinburg, right off the Parkway, quiet road..."></textarea>
+        </div>
+        <div class="fld full">
+          <label for="daily">What Can You Do Here Day to Day? <small>Optional</small></label>
+          <p class="help">Describe the home and what it offers, not who should buy it. Think hot tub nights, morning coffee on the porch, room for a workshop.</p>
+          <textarea id="daily" class="short"></textarea>
+        </div>
+        <div class="fld full">
+          <label for="extra">Anything Else? <small>Optional</small></label>
+          <textarea id="extra" class="short" placeholder="Updates, quirks, recent upgrades, anything you'd mention at a showing. Messy is fine."></textarea>
           <p class="help"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5"/></svg>Tip:</span> tap the microphone on your keyboard and just talk.</p>
+        </div>
+      </div>
+
+      <span class="sec-label" style="margin-top:30px">How You Want to Sound</span>
+      <div class="fgrid">
+        <div class="fld full">
+          <div class="tones" id="tone" role="radiogroup" aria-label="Tone">
+            <button type="button" class="tonecard" role="radio" aria-checked="true" data-v="Warm and Easygoing"><b>Warm and Easygoing</b><span>Like walking a friend through it</span></button>
+            <button type="button" class="tonecard" role="radio" aria-checked="false" data-v="High Energy"><b>High Energy</b><span>Fast, punchy, built for Reels</span></button>
+            <button type="button" class="tonecard" role="radio" aria-checked="false" data-v="Polished"><b>Polished</b><span>Calm and upscale, for luxury listings</span></button>
+            <button type="button" class="tonecard" role="radio" aria-checked="false" data-v="Fun"><b>Fun</b><span>A little personality and humor</span></button>
+          </div>
+        </div>
+        <div class="fld full">
+          <label for="sig">A Line You Always Say at Showings <small>Optional</small></label>
+          <p class="help">Your catchphrase or sign-off. We'll work it in so it sounds like you.</p>
+          <input id="sig" placeholder="Come see it before someone else does">
         </div>
       </div>
 
@@ -273,10 +332,25 @@ $('address').addEventListener('keydown', e => {
 $('address').addEventListener('blur', () => setTimeout(acClose, 150));
 
 /* ---------- form ---------- */
+function radios(groupId, sel, toggle) {
+  const g = $(groupId);
+  g.addEventListener('click', e => {
+    const b = e.target.closest(sel); if (!b) return;
+    const was = b.getAttribute('aria-checked') === 'true';
+    g.querySelectorAll(sel).forEach(x => x.setAttribute('aria-checked', 'false'));
+    b.setAttribute('aria-checked', toggle && was ? 'false' : 'true');
+  });
+}
+radios('ptype', '.chip', true);
+radios('tone', '.tonecard', false);
+const picked = (groupId, sel) => { const b = $(groupId).querySelector(sel + '[aria-checked="true"]'); return b ? (b.dataset.v || b.textContent.trim()) : ''; };
 function collect() {
   const v = id => $(id).value.trim();
-  return { address: v('address'), beds: v('beds'), baths: v('baths'), sqft: v('sqft'), price: v('price'), acres: v('acres'),
-    agent: v('agent'), brokerage: v('brokerage'), ramble: v('ramble'), company: v('company') };
+  return { address: v('address'), property_type: picked('ptype', '.chip'), beds: v('beds'), baths: v('baths'), sqft: v('sqft'), price: v('price'), acres: v('acres'),
+    agent: v('agent'), brokerage: v('brokerage'),
+    features: [v('feat1'), v('feat2'), v('feat3')].filter(Boolean),
+    area: v('area'), day_to_day: v('daily'), extra: v('extra'), tone: picked('tone', '.tonecard'), signature_line: v('sig'),
+    company: v('company') };
 }
 function factsLine(d) {
   return [d.beds && d.beds + ' Beds', d.baths && d.baths + ' Baths', d.sqft && d.sqft + ' Sq Ft', d.acres && d.acres + ' Acres'].filter(Boolean).join(' · ');
@@ -336,8 +410,8 @@ $('f').addEventListener('submit', async e => {
   if (busy) return;
   const d = collect();
   $('fAddr').classList.toggle('err', !d.address);
-  $('fRamble').classList.toggle('err', !d.ramble);
-  if (!d.address || !d.ramble) { $('err').textContent = 'Add the address and tell us a little about the home.'; $('err').hidden = false; return; }
+  $('fFeat').classList.toggle('err', !d.features.length);
+  if (!d.address || !d.features.length) { $('err').textContent = 'Add the address and at least one standout feature.'; $('err').hidden = false; return; }
   $('err').hidden = true;
   info = d; script = null; chosen = null; token = null;
   $('result').hidden = false; $('out').hidden = true; $('loading').hidden = false; $('status').textContent = '';
