@@ -85,6 +85,16 @@ p{margin:0}
 .submit{margin-top:28px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .ferr{color:#f0a399;font-size:.92rem;font-weight:600}
 .fine{font-size:.78rem;color:var(--mute);font-weight:300}
+.help-line{color:var(--soft);font-weight:300;font-size:.95rem;margin:-8px 0 16px}
+.edit{display:block;width:100%;font:inherit;font-size:1.04rem;line-height:1.5;color:var(--text);background:var(--field);border:1px solid var(--line);border-radius:12px;padding:12px 15px;resize:none;overflow:hidden;margin-bottom:8px;transition:border-color .15s}
+.edit:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(140,166,204,.18)}
+.edit.hook{font-weight:600;border-color:rgba(140,166,204,.4);margin-bottom:22px}
+.edit.cta{font-weight:600}
+#eBody{margin-bottom:18px}
+.btn.approve{width:100%;height:56px;font-size:.8rem;margin-top:8px}
+.actions.three{grid-template-columns:repeat(3,1fr)}
+.done-msg{text-align:center;font-size:1.05rem;margin:-4px 0 20px;color:var(--text)}
+.done-msg small{display:block;color:var(--soft);font-weight:300;font-size:.9rem;margin-top:4px}
 /* result */
 #result{scroll-margin-top:20px}
 .rhead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:24px}
@@ -229,26 +239,41 @@ footer{text-align:center;color:var(--mute);font-size:.8rem;padding:20px 0 40px;f
 
   <section class="glass" id="result" hidden>
     <div class="rhead">
-      <div><p class="eyebrow">Your Script</p><h2 id="rAddr"></h2><p class="sub" id="rSub"></p></div>
-      <span class="left" id="left"></span>
+      <div><p class="eyebrow" id="rStep">Step 1 of 2</p><h2 id="rTitle">Pick Your Hook</h2><p class="sub" id="rAddr"></p></div>
     </div>
-    <div class="loading" id="loading"><div class="dots"><span></span><span></span><span></span></div><p>Writing your script...</p></div>
-    <div id="out" hidden>
-      <p class="part">Hooks <span id="hookHint">&middot; tap one to lock it</span></p>
+    <div class="loading" id="loading"><div class="dots"><span></span><span></span><span></span></div><p id="loadMsg">Writing your hooks...</p></div>
+
+    <div id="stHooks" hidden>
+      <p class="help-line">The first line of your video. Tap the one that sounds most like you.</p>
       <ol class="lines" id="hooks"></ol>
-      <p class="part">Script</p>
-      <ol class="lines" id="body"></ol>
       <div class="again">
-        <button class="btn" id="rewrite" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Rewrite Script With This Hook</span></button>
-        <button class="btn ghost" id="refresh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg><span>New Hooks and Script</span></button>
+        <button class="btn" id="useHook" disabled>Write My Script With This Hook</button>
+        <button class="btn ghost" id="newHooks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg><span>New Hooks</span></button>
       </div>
-      <p class="part" style="margin-top:4px">Share</p>
-      <div class="actions">
-        <button class="btn" id="copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>Copy</button>
-        <button class="btn" id="dl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>PDF</button>
-        <a class="btn ghost" id="sms" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>Text</a>
-        <a class="btn ghost" id="mail" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Email</a>
+    </div>
+
+    <div id="stEdit" hidden>
+      <p class="help-line">Tap any line to tweak the wording.</p>
+      <p class="part">Hook</p>
+      <textarea class="edit hook" id="eHook" rows="1" aria-label="Hook"></textarea>
+      <p class="part">Script</p>
+      <div id="eBody"></div>
+      <div class="again">
+        <button class="btn ghost" id="newBody"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg><span>New Script</span></button>
+        <button class="linkbtn" id="backHooks">Pick a different hook</button>
       </div>
+      <button class="btn approve" id="approve">I Like It. Send It to Me.</button>
+    </div>
+
+    <div id="stDone" hidden>
+      <p class="done-msg" id="doneMsg"></p>
+      <ol class="lines" id="final"></ol>
+      <div class="actions three">
+        <button class="btn" id="copy">Copy</button>
+        <button class="btn" id="dl">PDF</button>
+        <a class="btn ghost" id="sendMe" href="#" hidden>Text It to Me</a>
+      </div>
+      <p style="text-align:center;margin-top:18px"><button class="linkbtn" id="startOver">Start a new script</button></p>
     </div>
     <p class="status" id="status"></p>
   </section>
@@ -258,7 +283,7 @@ footer{text-align:center;color:var(--mute);font-size:.8rem;padding:20px 0 40px;f
 const FN = 'https://sqlkswwwpkzadrrbhqip.supabase.co/functions/v1/script';
 const GKEY = 'AIzaSyDI1r8ag79AVBBQhJftX9j5zpSnErm0mQY'; // browser key, locked to our sites and to Places/Maps/Geocoding in Google Cloud
 const $ = id => document.getElementById(id);
-let token = null, script = null, info = {}, chosen = null, fullLeft = 0, bodyLeft = 0, busy = false;
+let token = null, hooks = [], info = {}, chosen = null, fullLeft = 0, bodyLeft = 0, busy = false, approved = null;
 
 async function call(body) {
   const r = await fetch(FN, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
@@ -266,7 +291,7 @@ async function call(body) {
   if (!r.ok || d.error) throw new Error(d.error || 'Something went wrong. Please try again.');
   return d;
 }
-function track(how) { if (token) call({ action: 'shared', token, how, hook: chosen !== null ? script.hooks[chosen] : '' }).catch(() => {}); }
+function track(how) { if (token) call({ action: 'shared', token, how, hook: approved ? approved.hook : chosen !== null ? hooks[chosen] : '' }).catch(() => {}); }
 
 /* ---------- Google address search (Places API New) ---------- */
 const AC = { t: null, tok: null, list: [], i: -1, q: '' };
@@ -364,52 +389,68 @@ function row(marker, text, cls) {
   li.append(b, s); return li;
 }
 
-function asText() {
-  const out = ['LISTING VIDEO SCRIPT', info.address];
-  const f = factsLine(info); if (f) out.push(f);
-  if (chosen !== null) out.push('', 'HOOK', script.hooks[chosen]);
-  else { out.push('', 'HOOKS (pick one)'); script.hooks.forEach((h, i) => out.push(`${String.fromCharCode(65 + i)}. ${h}`)); }
-  out.push('', 'SCRIPT');
-  script.body.forEach((b, i) => out.push(`${i + 1}. ${b}`));
-  out.push(`${script.body.length + 1}. ${script.cta}`);
-  return out.join('\n');
+/* ---------- result: 1 pick a hook → 2 edit the script → 3 approve and send ---------- */
+function show(step) {
+  $('loading').hidden = step !== 'loading';
+  $('stHooks').hidden = step !== 'hooks';
+  $('stEdit').hidden = step !== 'edit';
+  $('stDone').hidden = step !== 'done';
+  const t = { hooks: ['Step 1 of 2', 'Pick Your Hook'], edit: ['Step 2 of 2', 'Your Script'], done: ['All Set', 'Your Final Script'] }[step];
+  if (t) { $('rStep').textContent = t[0]; $('rTitle').textContent = t[1]; }
 }
-
-function render() {
-  $('rAddr').textContent = info.address;
-  $('rSub').textContent = [factsLine(info), agentLine(info)].filter(Boolean).join('  |  ');
-  $('hooks').innerHTML = ''; $('body').innerHTML = '';
-  script.hooks.forEach((h, i) => {
+function loading(msg) { $('loadMsg').textContent = msg; show('loading'); }
+function grow(el) { el.style.height = 'auto'; el.style.height = el.scrollHeight + 2 + 'px'; }
+function drawHooks() {
+  $('hooks').innerHTML = '';
+  hooks.forEach((h, i) => {
     const r = row(String.fromCharCode(65 + i), h, 'pick' + (chosen === i ? ' on' : ''));
-    r.tabIndex = 0; r.setAttribute('role', 'button'); r.setAttribute('aria-pressed', chosen === i);
-    const pickIt = () => { if (busy) return; chosen = chosen === i ? null : i; render(); };
+    r.tabIndex = 0; r.setAttribute('role', 'radio'); r.setAttribute('aria-checked', chosen === i);
+    const pickIt = () => { if (busy) return; chosen = i; drawHooks(); };
     r.onclick = pickIt; r.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pickIt(); } };
     $('hooks').appendChild(r);
   });
-  $('hookHint').textContent = chosen === null ? '· tap one to lock it' : '· locked';
-  script.body.forEach((b, i) => $('body').appendChild(row(String(i + 1), b)));
-  $('body').appendChild(row(String(script.body.length + 1), script.cta, 'cta'));
-  $('rewrite').hidden = chosen === null;
-  $('rewrite').disabled = busy || bodyLeft <= 0;
-  $('rewrite').lastChild.textContent = bodyLeft > 0 ? 'Rewrite Script With This Hook' : 'No more rewrites';
-  $('refresh').disabled = busy || fullLeft <= 0;
-  $('refresh').lastChild.textContent = fullLeft > 0 ? 'New Hooks and Script' : 'No more new versions';
-  const txt = asText();
-  $('sms').href = 'sms:?&body=' + encodeURIComponent(txt);
-  $('mail').href = 'mailto:?subject=' + encodeURIComponent('Listing Video Script - ' + info.address) + '&body=' + encodeURIComponent(txt);
+  $('useHook').disabled = busy || chosen === null;
+  $('newHooks').disabled = busy || fullLeft <= 0;
+  $('newHooks').querySelector('span').textContent = fullLeft > 0 ? 'New Hooks' : 'No more new hooks';
 }
-
+function fillEditor(hook, body, cta) {
+  $('eHook').value = hook;
+  $('eBody').innerHTML = '';
+  [...body, cta].forEach((t, i, all) => {
+    const ta = document.createElement('textarea');
+    ta.className = 'edit' + (i === all.length - 1 ? ' cta' : ''); ta.rows = 1; ta.value = t;
+    ta.setAttribute('aria-label', i === all.length - 1 ? 'Closing line' : `Script line ${i + 1}`);
+    ta.addEventListener('input', () => grow(ta));
+    $('eBody').appendChild(ta);
+  });
+  show('edit');
+  [$('eHook'), ...$('eBody').querySelectorAll('textarea')].forEach(grow);
+  $('newBody').disabled = busy || bodyLeft <= 0;
+  $('newBody').querySelector('span').textContent = bodyLeft > 0 ? 'New Script' : 'No more new scripts';
+}
+$('eHook').addEventListener('input', () => grow($('eHook')));
+function current() {
+  if (approved) return approved;
+  const lines = [...$('eBody').querySelectorAll('textarea')].map(t => t.value.trim()).filter(Boolean);
+  return { hook: $('eHook').value.trim(), body: lines.slice(0, -1), cta: lines[lines.length - 1] || '' };
+}
+function asText() {
+  const s = current();
+  const out = ['LISTING VIDEO SCRIPT', info.address, '', 'HOOK', s.hook, '', 'SCRIPT'];
+  s.body.forEach((b, i) => out.push(`${i + 1}. ${b}`)); out.push(`${s.body.length + 1}. ${s.cta}`);
+  return out.join('\n');
+}
 function setBusy(b, msg) {
   busy = b; $('go').disabled = b;
   $('status').textContent = msg || '';
-  if (script) render();
+  ['useHook', 'newHooks', 'newBody', 'approve'].forEach(id => { if (b) $(id).disabled = true; });
+  if (!b) { if (!$('stHooks').hidden) drawHooks(); $('approve').disabled = false; if (!$('stEdit').hidden) $('newBody').disabled = bodyLeft <= 0; }
 }
 
 $('f').addEventListener('submit', async e => {
   e.preventDefault();
   if (busy) return;
   const d = collect();
-  $('fAddr').classList.toggle('err', !d.address);
   const okContact = d.send_by === 'email' ? /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.contact) : d.contact.replace(/\D/g, '').length >= 10;
   $('fAgent').classList.toggle('err', !d.agent);
   $('fContact').classList.toggle('err', !okContact);
@@ -419,50 +460,68 @@ $('f').addEventListener('submit', async e => {
     $('err').hidden = false; return;
   }
   $('err').hidden = true;
-  info = d; script = null; chosen = null; token = null;
-  $('result').hidden = false; $('out').hidden = true; $('loading').hidden = false; $('status').textContent = '';
+  info = d; hooks = []; chosen = null; token = null; approved = null;
+  $('rAddr').textContent = d.address;
+  $('result').hidden = false; $('status').textContent = '';
+  loading('Writing your hooks...');
   $('result').scrollIntoView({ behavior: 'smooth', block: 'start' });
   setBusy(true);
   try {
-    const r = await call({ action: 'generate', ...d });
-    token = r.token; script = { hooks: r.hooks, body: r.body, cta: r.cta }; fullLeft = r.full_left; bodyLeft = r.body_left;
-    $('out').hidden = false;
-    setBusy(false);
-  } catch (err) {
-    setBusy(false, err.message);
-  }
-  $('loading').hidden = true;
+    const r = await call({ action: 'generate', hooks_only: true, ...d });
+    token = r.token; hooks = r.hooks; fullLeft = r.full_left; bodyLeft = r.body_left;
+    show('hooks'); setBusy(false);
+  } catch (err) { show('hooks'); setBusy(false, err.message); }
 });
-
-$('refresh').onclick = async () => {
+$('newHooks').onclick = async () => {
   if (busy || !token || fullLeft <= 0) return;
-  $('out').hidden = true; $('loading').hidden = false; setBusy(true);
+  loading('Writing new hooks...'); setBusy(true);
   try {
-    const r = await call({ action: 'refresh', token });
-    script = { hooks: r.hooks, body: r.body, cta: r.cta }; chosen = null; fullLeft = r.full_left; bodyLeft = r.body_left;
-    setBusy(false);
-  } catch (err) { setBusy(false, err.message); }
-  $('loading').hidden = true; $('out').hidden = false; render();
+    const r = await call({ action: 'refresh', token, hooks_only: true });
+    hooks = r.hooks; chosen = null; fullLeft = r.full_left; bodyLeft = r.body_left;
+    show('hooks'); setBusy(false);
+  } catch (err) { show('hooks'); setBusy(false, err.message); }
 };
-
-$('rewrite').onclick = async () => {
-  if (busy || !token || chosen === null || bodyLeft <= 0) return;
-  $('body').style.opacity = '.35'; setBusy(true, 'Rewriting the script...');
+async function writeBody(hook) {
+  loading('Writing your script...'); setBusy(true);
   try {
-    const r = await call({ action: 'rewrite', token, hook: script.hooks[chosen] });
-    script = { hooks: script.hooks, body: r.body, cta: r.cta }; fullLeft = r.full_left; bodyLeft = r.body_left;
-    setBusy(false);
+    const r = await call({ action: 'rewrite', token, hook });
+    fullLeft = r.full_left; bodyLeft = r.body_left;
+    setBusy(false); fillEditor(hook, r.body, r.cta);
+  } catch (err) { setBusy(false, err.message); if ($('eBody').children.length) show('edit'); else show('hooks'); }
+}
+$('useHook').onclick = () => { if (!busy && chosen !== null) writeBody(hooks[chosen]); };
+$('newBody').onclick = () => { const h = $('eHook').value.trim(); if (!busy && h && bodyLeft > 0) writeBody(h); };
+$('backHooks').onclick = () => { if (!busy) { $('status').textContent = ''; show('hooks'); drawHooks(); } };
+$('approve').onclick = async () => {
+  if (busy) return;
+  const fin = current();
+  if (!fin.hook || !fin.body.length || !fin.cta) { $('status').textContent = 'Fill in the hook and every line before sending.'; return; }
+  setBusy(true, 'Sending your script...');
+  try {
+    const r = await call({ action: 'approve', token, ...fin });
+    approved = fin; setBusy(false, '');
+    $('final').innerHTML = '';
+    $('final').appendChild(row('•', fin.hook, 'cta'));
+    fin.body.forEach((b, i) => $('final').appendChild(row(String(i + 1), b)));
+    $('final').appendChild(row(String(fin.body.length + 1), fin.cta, 'cta'));
+    const txt = asText();
+    if (r.sent) {
+      $('doneMsg').innerHTML = `Sent! Check your email.<small>${esc(info.contact)}</small>`; $('sendMe').hidden = true;
+    } else if (info.send_by === 'text') {
+      $('doneMsg').innerHTML = 'Your script is ready.<small>Tap "Text It to Me" to send it to your phone.</small>';
+      $('sendMe').hidden = false; $('sendMe').href = 'sms:' + info.contact.replace(/[^\d+]/g, '') + '?&body=' + encodeURIComponent(txt);
+    } else {
+      $('doneMsg').innerHTML = 'Your script is ready.<small>Copy it or download the PDF below.</small>'; $('sendMe').hidden = true;
+    }
+    show('done');
   } catch (err) { setBusy(false, err.message); }
-  $('body').style.opacity = ''; render();
 };
-
 $('copy').onclick = async () => {
   try { await navigator.clipboard.writeText(asText()); $('status').textContent = 'Script copied.'; track('copy'); }
   catch (e) { $('status').textContent = "Couldn't copy here. Select the text and copy it instead."; }
 };
-$('sms').addEventListener('click', () => track('text'));
-$('mail').addEventListener('click', () => track('email'));
-
+$('sendMe').addEventListener('click', () => track('text'));
+$('startOver').onclick = () => { $('result').hidden = true; approved = null; window.scrollTo({ top: 0, behavior: 'smooth' }); };
 function clean(s) { return String(s).replace(/…/g, '...').replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/[–—]/g, '-'); }
 
 $('dl').onclick = () => {
@@ -499,12 +558,12 @@ $('dl').onclick = () => {
     wrapped.forEach((t, j) => doc.text(t, txtX, y + 7 + fs * 0.9 + j * lh));
     y += h; doc.setDrawColor(236, 236, 239); doc.setLineWidth(0.8); doc.line(L, y, R, y);
   }
-  if (chosen !== null) { section('HOOK'); line('•', script.hooks[chosen], true, true); }
-  else { section('HOOKS', '· pick one'); script.hooks.forEach((h, i) => line(String.fromCharCode(65 + i), h, false, true)); }
+  const fin = current();
+  section('HOOK'); line('•', fin.hook, true, true);
   y += 26;
   section('SCRIPT');
-  script.body.forEach((b, i) => line(String(i + 1), b));
-  line(String(script.body.length + 1), script.cta, true);
+  fin.body.forEach((b, i) => line(String(i + 1), b));
+  line(String(fin.body.length + 1), fin.cta, true);
   const pages = doc.getNumberOfPages();
   for (let p = 1; p <= pages; p++) {
     doc.setPage(p); doc.setFontSize(8); doc.setFont('helvetica', 'bold'); doc.setTextColor(...blue);
