@@ -146,7 +146,21 @@ footer{text-align:center;color:var(--mute);font-size:.8rem;padding:20px 0 40px;f
 
   <section class="glass">
     <form id="f" novalidate>
-      <span class="sec-label">The Property</span>
+      <span class="sec-label">You</span>
+      <div class="fgrid">
+        <div class="fld" id="fAgent"><label for="agent">Your Name</label><input id="agent" placeholder="Sarah Collins" autocomplete="name"></div>
+        <div class="fld"><label for="brokerage">Brokerage <small>Optional</small></label><input id="brokerage" placeholder="Smoky Mountain Realty" autocomplete="organization"></div>
+        <div class="fld full" id="fContact">
+          <label id="sendLbl">Where Should We Send Your Script?</label>
+          <div class="chips" id="sendBy" role="radiogroup" aria-labelledby="sendLbl">
+            <button type="button" class="chip" role="radio" aria-checked="true" data-v="email">Email</button>
+            <button type="button" class="chip" role="radio" aria-checked="false" data-v="text">Text Message</button>
+          </div>
+          <input id="contact" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" aria-labelledby="sendLbl">
+        </div>
+      </div>
+
+      <span class="sec-label" style="margin-top:30px">The Property</span>
       <div class="fgrid">
         <div class="fld full" id="fAddr">
           <label for="address">Property Address</label>
@@ -163,12 +177,6 @@ footer{text-align:center;color:var(--mute);font-size:.8rem;padding:20px 0 40px;f
           <label for="ptypeOther">What Kind of Property?</label>
           <input id="ptypeOther" placeholder="A-frame, duplex, mobile home...">
         </div>
-      </div>
-
-      <span class="sec-label" style="margin-top:30px">You</span>
-      <div class="fgrid">
-        <div class="fld"><label for="agent">Your Name</label><input id="agent" placeholder="Sarah Collins" autocomplete="name"></div>
-        <div class="fld"><label for="brokerage">Brokerage</label><input id="brokerage" placeholder="Smoky Mountain Realty" autocomplete="organization"></div>
       </div>
 
       <span class="sec-label" style="margin-top:30px">What Makes It Stand Out</span>
@@ -330,6 +338,12 @@ function radios(groupId, sel, toggle) {
   });
 }
 radios('tone', '.tonecard', false);
+radios('sendBy', '.chip', false);
+$('sendBy').addEventListener('click', () => {
+  const email = picked('sendBy', '.chip') === 'email', c = $('contact');
+  c.type = email ? 'email' : 'tel'; c.inputMode = email ? 'email' : 'tel'; c.autocomplete = email ? 'email' : 'tel';
+  c.placeholder = email ? 'you@example.com' : '(865) 555-0123'; c.value = ''; c.focus();
+});
 $('ptype').addEventListener('change', () => { const other = $('ptype').value === 'Other'; $('fPtypeOther').hidden = !other; if (other) $('ptypeOther').focus(); });
 const picked = (groupId, sel) => { const b = $(groupId).querySelector(sel + '[aria-checked="true"]'); return b ? (b.dataset.v || b.textContent.trim()) : ''; };
 function collect() {
@@ -338,6 +352,7 @@ function collect() {
     agent: v('agent'), brokerage: v('brokerage'),
     features: [v('feat1'), v('feat2'), v('feat3')].filter(Boolean),
     area: v('area'), day_to_day: v('daily'), extra: v('extra'), tone: picked('tone', '.tonecard'), signature_line: v('sig'),
+    send_by: picked('sendBy', '.chip'), contact: v('contact'),
     company: v('company') };
 }
 function factsLine(d) {
@@ -398,8 +413,14 @@ $('f').addEventListener('submit', async e => {
   if (busy) return;
   const d = collect();
   $('fAddr').classList.toggle('err', !d.address);
+  const okContact = d.send_by === 'email' ? /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.contact) : d.contact.replace(/\D/g, '').length >= 10;
+  $('fAgent').classList.toggle('err', !d.agent);
+  $('fContact').classList.toggle('err', !okContact);
   $('fFeat').classList.toggle('err', !d.features.length);
-  if (!d.address || !d.features.length) { $('err').textContent = 'Add the address and at least one standout feature.'; $('err').hidden = false; return; }
+  if (!d.agent || !okContact || !d.address || !d.features.length) {
+    $('err').textContent = !d.agent ? 'Add your name.' : !okContact ? (d.send_by === 'email' ? 'Add a valid email so we can send your script.' : 'Add a valid phone number so we can send your script.') : 'Add the address and at least one standout feature.';
+    $('err').hidden = false; return;
+  }
   $('err').hidden = true;
   info = d; script = null; chosen = null; token = null;
   $('result').hidden = false; $('out').hidden = true; $('loading').hidden = false; $('status').textContent = '';
