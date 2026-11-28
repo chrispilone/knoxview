@@ -413,16 +413,14 @@ function drawHooks() {
     $('hooks').appendChild(r);
   });
   $('useHook').disabled = busy || chosen === null;
-  $('newHooks').disabled = busy || fullLeft <= 0;
-  $('newHooks').querySelector('span').textContent = fullLeft > 0 ? 'New Hooks' : 'No more new hooks';
+  $('newHooks').disabled = busy;
 }
 function fillEditor(hook, body, cta) {
   $('eHook').value = hook;
   $('eBody').value = [...body, cta].join('\n\n');
   show('edit');
   [$('eHook'), $('eBody')].forEach(grow);
-  $('newBody').disabled = busy || bodyLeft <= 0;
-  $('newBody').querySelector('span').textContent = bodyLeft > 0 ? 'New Script' : 'No more new scripts';
+  $('newBody').disabled = busy;
 }
 $('eHook').addEventListener('input', () => grow($('eHook')));
 $('eBody').addEventListener('input', () => grow($('eBody')));
@@ -439,7 +437,7 @@ function setBusy(b, msg) {
   busy = b; $('go').disabled = b;
   $('status').textContent = msg || '';
   ['useHook', 'newHooks', 'newBody', 'approve'].forEach(id => { if (b) $(id).disabled = true; });
-  if (!b) { if (!$('stHooks').hidden) drawHooks(); $('approve').disabled = false; if (!$('stEdit').hidden) $('newBody').disabled = bodyLeft <= 0; }
+  if (!b) { if (!$('stHooks').hidden) drawHooks(); $('approve').disabled = false; $('newBody').disabled = false; }
 }
 
 $('f').addEventListener('submit', async e => {
@@ -468,7 +466,7 @@ $('f').addEventListener('submit', async e => {
   } catch (err) { show('hooks'); setBusy(false, err.message); }
 });
 $('newHooks').onclick = async () => {
-  if (busy || !token || fullLeft <= 0) return;
+  if (busy || !token) return;
   loading('Writing new hooks...'); setBusy(true);
   try {
     const r = await call({ action: 'refresh', token, hooks_only: true });
@@ -485,7 +483,7 @@ async function writeBody(hook) {
   } catch (err) { setBusy(false, err.message); if ($('eBody').value.trim()) show('edit'); else show('hooks'); }
 }
 $('useHook').onclick = () => { if (!busy && chosen !== null) writeBody(hooks[chosen]); };
-$('newBody').onclick = () => { const h = $('eHook').value.trim(); if (!busy && h && bodyLeft > 0) writeBody(h); };
+$('newBody').onclick = () => { const h = $('eHook').value.trim(); if (!busy && h) writeBody(h); };
 $('backHooks').onclick = () => { if (!busy) { $('status').textContent = ''; show('hooks'); drawHooks(); } };
 $('approve').onclick = async () => {
   if (busy) return;
