@@ -155,16 +155,13 @@ footer{text-align:center;color:var(--mute);font-size:.8rem;padding:20px 0 40px;f
             <input id="address" placeholder="Start typing the address" autocomplete="off" spellcheck="false">
           </div>
         </div>
-        <div class="fld full">
-          <label id="ptypeLbl">Property Type</label>
-          <div class="chips" id="ptype" role="radiogroup" aria-labelledby="ptypeLbl">
-            <button type="button" class="chip" role="radio" aria-checked="false">Single-Family Home</button>
-            <button type="button" class="chip" role="radio" aria-checked="false">Cabin</button>
-            <button type="button" class="chip" role="radio" aria-checked="false">Condo or Townhome</button>
-            <button type="button" class="chip" role="radio" aria-checked="false">New Construction</button>
-            <button type="button" class="chip" role="radio" aria-checked="false">Land</button>
-            <button type="button" class="chip" role="radio" aria-checked="false">Other</button>
-          </div>
+        <div class="fld">
+          <label for="ptype">Property Type</label>
+          <select id="ptype"><option value="">Select</option><option>Single-Family Home</option><option>Cabin</option><option>Farmhouse</option><option>Condo or Townhome</option><option>New Construction</option><option>Land</option><option>Other</option></select>
+        </div>
+        <div class="fld" id="fPtypeOther" hidden>
+          <label for="ptypeOther">What Kind of Property?</label>
+          <input id="ptypeOther" placeholder="A-frame, duplex, mobile home...">
         </div>
       </div>
       <div class="fgrid three">
@@ -341,12 +338,12 @@ function radios(groupId, sel, toggle) {
     b.setAttribute('aria-checked', toggle && was ? 'false' : 'true');
   });
 }
-radios('ptype', '.chip', true);
 radios('tone', '.tonecard', false);
+$('ptype').addEventListener('change', () => { const other = $('ptype').value === 'Other'; $('fPtypeOther').hidden = !other; if (other) $('ptypeOther').focus(); });
 const picked = (groupId, sel) => { const b = $(groupId).querySelector(sel + '[aria-checked="true"]'); return b ? (b.dataset.v || b.textContent.trim()) : ''; };
 function collect() {
   const v = id => $(id).value.trim();
-  return { address: v('address'), property_type: picked('ptype', '.chip'), beds: v('beds'), baths: v('baths'), sqft: v('sqft'), price: v('price'), acres: v('acres'),
+  return { address: v('address'), property_type: v('ptype') === 'Other' ? (v('ptypeOther') || 'Other') : v('ptype'), beds: v('beds'), baths: v('baths'), sqft: v('sqft'), price: v('price'), acres: v('acres'),
     agent: v('agent'), brokerage: v('brokerage'),
     features: [v('feat1'), v('feat2'), v('feat3')].filter(Boolean),
     area: v('area'), day_to_day: v('daily'), extra: v('extra'), tone: picked('tone', '.tonecard'), signature_line: v('sig'),
