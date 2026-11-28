@@ -149,7 +149,6 @@ footer{text-align:center;color:var(--mute);font-size:.8rem;padding:20px 0 40px;f
       <span class="sec-label">You</span>
       <div class="fgrid">
         <div class="fld" id="fAgent"><label for="agent">Your Name</label><input id="agent" placeholder="Sarah Collins" autocomplete="name"></div>
-        <div class="fld"><label for="brokerage">Brokerage <small>Optional</small></label><input id="brokerage" placeholder="Smoky Mountain Realty" autocomplete="organization"></div>
       </div>
 
       <span class="sec-label" style="margin-top:30px">The Property</span>
@@ -351,7 +350,7 @@ const picked = (groupId, sel) => { const b = $(groupId).querySelector(sel + '[ar
 function collect() {
   const v = id => $(id).value.trim();
   return { address: v('address'), property_type: v('ptype') === 'Other' ? (v('ptypeOther') || 'Other') : v('ptype'), 
-    agent: v('agent'), brokerage: v('brokerage'),
+    agent: v('agent'),
     features: v('feats') ? [v('feats')] : [],
     area: v('area'), day_to_day: v('daily'), extra: v('extra'), tone: picked('tone', '.tonecard'), signature_line: v('sig'),
     send_by: picked('sendBy', '.chip'), contact: v('contact'),
