@@ -174,11 +174,9 @@ footer{text-align:center;color:var(--mute);font-size:.8rem;padding:20px 0 40px;f
       <span class="sec-label" style="margin-top:30px">What Makes It Stand Out</span>
       <div class="fgrid">
         <div class="fld full" id="fFeat">
-          <label for="feat1">Top 3 Things You'd Show Someone First</label>
+          <label for="feats">Top 3 Things You'd Show Someone First</label>
           <p class="help">Put your strongest one first. It's usually the hook.</p>
-          <input id="feat1" placeholder="1. The view from the back deck">
-          <input id="feat2" placeholder="2. Optional">
-          <input id="feat3" placeholder="3. Optional">
+          <textarea id="feats" class="short" placeholder="The view from the back deck, the new kitchen, the hot tub..."></textarea>
         </div>
         <div class="fld full">
           <label for="area">What's Great About Where It Sits? <small>Optional</small></label>
@@ -354,7 +352,7 @@ function collect() {
   const v = id => $(id).value.trim();
   return { address: v('address'), property_type: v('ptype') === 'Other' ? (v('ptypeOther') || 'Other') : v('ptype'), 
     agent: v('agent'), brokerage: v('brokerage'),
-    features: [v('feat1'), v('feat2'), v('feat3')].filter(Boolean),
+    features: v('feats') ? [v('feats')] : [],
     area: v('area'), day_to_day: v('daily'), extra: v('extra'), tone: picked('tone', '.tonecard'), signature_line: v('sig'),
     send_by: picked('sendBy', '.chip'), contact: v('contact'),
     company: v('company') };
