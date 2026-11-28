@@ -199,10 +199,10 @@ footer{text-align:center;color:var(--mute);font-size:.8rem;padding:20px 0 40px;f
       <div class="fgrid">
         <div class="fld">
           <label for="tone">Tone</label>
-          <select id="tone"><option value="">Select</option><option>Polished</option><option>High Energy</option><option>Fun</option><option>Skit Style</option><option>Other</option></select>
+          <select id="tone"><option value="">Select</option><option>Polished</option><option>Fun and Trendy</option><option>Skit Style</option><option>Describe My Style</option></select>
         </div>
         <div class="fld" id="fToneOther" hidden>
-          <label for="toneOther">Describe the Tone</label>
+          <label for="toneOther">Describe Your Style</label>
           <input id="toneOther" placeholder="Calm and cozy, dry humor, country charm...">
         </div>
         <div class="fld full">
@@ -339,7 +339,7 @@ function radios(groupId, sel, toggle) {
     b.setAttribute('aria-checked', toggle && was ? 'false' : 'true');
   });
 }
-$('tone').addEventListener('change', () => { const other = $('tone').value === 'Other'; $('fToneOther').hidden = !other; if (other) $('toneOther').focus(); });
+$('tone').addEventListener('change', () => { const other = $('tone').value === 'Describe My Style'; $('fToneOther').hidden = !other; if (other) $('toneOther').focus(); });
 radios('sendBy', '.chip', false);
 $('sendBy').addEventListener('click', () => {
   const email = picked('sendBy', '.chip') === 'email', c = $('contact');
@@ -353,7 +353,7 @@ function collect() {
   return { address: v('address'), property_type: v('ptype') === 'Other' ? (v('ptypeOther') || 'Other') : v('ptype'), 
     agent: v('agent'),
     features: v('feats') ? [v('feats')] : [],
-    area: v('area'), day_to_day: v('daily'), extra: v('extra'), tone: v('tone') === 'Other' ? (v('toneOther') || '') : v('tone'), signature_line: v('sig'),
+    area: v('area'), day_to_day: v('daily'), extra: v('extra'), tone: v('tone') === 'Describe My Style' ? (v('toneOther') || '') : v('tone'), signature_line: v('sig'),
     send_by: picked('sendBy', '.chip'), contact: v('contact'),
     company: v('company') };
 }
