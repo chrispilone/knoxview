@@ -93,6 +93,9 @@ p{margin:0}
 #eBody{margin-bottom:18px;line-height:1.6}
 .btn.approve{width:100%;height:56px;font-size:.8rem;margin-top:8px}
 .actions.three{grid-template-columns:repeat(3,1fr)}
+.actions.three .btn{letter-spacing:.1em;white-space:nowrap;padding:0 10px}
+.final{background:var(--field);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin-bottom:18px;display:grid;gap:14px;font-size:1.06rem;line-height:1.55}
+.final p{margin:0}.final .fh{font-weight:600}
 .done-msg{text-align:center;font-size:1.05rem;margin:-4px 0 20px;color:var(--text)}
 .done-msg small{display:block;color:var(--soft);font-weight:300;font-size:.9rem;margin-top:4px}
 /* result */
@@ -267,11 +270,11 @@ footer{text-align:center;color:var(--mute);font-size:.8rem;padding:20px 0 40px;f
 
     <div id="stDone" hidden>
       <p class="done-msg" id="doneMsg"></p>
-      <ol class="lines" id="final"></ol>
+      <div class="final" id="final"></div>
       <div class="actions three">
         <button class="btn" id="copy">Copy</button>
         <button class="btn" id="dl">PDF</button>
-        <a class="btn ghost" id="sendMe" href="#" hidden>Text It to Me</a>
+        <a class="btn ghost" id="sendMe" href="#" hidden>Text Me</a>
       </div>
       <p style="text-align:center;margin-top:18px"><button class="linkbtn" id="startOver">Start a new script</button></p>
     </div>
@@ -496,14 +499,12 @@ $('approve').onclick = async () => {
     const r = await call({ action: 'approve', token, ...fin });
     approved = fin; setBusy(false, '');
     $('final').innerHTML = '';
-    $('final').appendChild(row('•', fin.hook, 'cta'));
-    fin.body.forEach((b, i) => $('final').appendChild(row(String(i + 1), b)));
-    $('final').appendChild(row(String(fin.body.length + 1), fin.cta, 'cta'));
+    [fin.hook, ...fin.body, fin.cta].forEach((t, i) => { const p = document.createElement('p'); if (i === 0) p.className = 'fh'; p.textContent = t; $('final').appendChild(p); });
     const txt = asText();
     if (r.sent) {
       $('doneMsg').innerHTML = `Sent! Check your email.<small>${esc(info.contact)}</small>`; $('sendMe').hidden = true;
     } else if (info.send_by === 'text') {
-      $('doneMsg').innerHTML = 'Your script is ready.<small>Tap "Text It to Me" to send it to your phone.</small>';
+      $('doneMsg').innerHTML = 'Your script is ready.<small>Tap "Text Me" to send it to your phone.</small>';
       $('sendMe').hidden = false; $('sendMe').href = 'sms:' + info.contact.replace(/[^\d+]/g, '') + '?&body=' + encodeURIComponent(txt);
     } else {
       $('doneMsg').innerHTML = 'Your script is ready.<small>Copy it or download the PDF below.</small>'; $('sendMe').hidden = true;
