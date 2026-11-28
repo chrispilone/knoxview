@@ -433,9 +433,7 @@ function current() {
 }
 function asText() {
   const s = current();
-  const out = ['LISTING VIDEO SCRIPT', info.address, '', 'HOOK', s.hook, '', 'SCRIPT'];
-  s.body.forEach((b, i) => out.push(`${i + 1}. ${b}`)); out.push(`${s.body.length + 1}. ${s.cta}`);
-  return out.join('\n');
+  return [`Video Script: ${info.address}`, '', 'HOOK', s.hook, '', 'SCRIPT', [...s.body, s.cta].join('\n\n')].join('\n');
 }
 function setBusy(b, msg) {
   busy = b; $('go').disabled = b;
