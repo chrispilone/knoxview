@@ -163,15 +163,10 @@ footer{text-align:center;color:var(--mute);font-size:.8rem;padding:20px 0 40px;f
           <label for="ptypeOther">What Kind of Property?</label>
           <input id="ptypeOther" placeholder="A-frame, duplex, mobile home...">
         </div>
-      </div>
-      <div class="fgrid three">
-        <div class="fld"><label for="beds">Bedrooms</label>
-          <select id="beds"><option value="">Select</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5+</option></select></div>
-        <div class="fld"><label for="baths">Bathrooms</label>
-          <select id="baths"><option value="">Select</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5+</option></select></div>
-        <div class="fld sq"><label for="sqft">Square Feet</label><input id="sqft" inputmode="numeric" placeholder="2,640"></div>
-        <div class="fld"><label for="price">List Price <small>Optional</small></label><input id="price" inputmode="numeric" placeholder="$549,000"></div>
-        <div class="fld sq2"><label for="acres">Acreage <small>Optional</small></label><input id="acres" inputmode="decimal" placeholder="1.5"></div>
+        <div class="fld">
+          <label for="acres">Acreage <small>Optional</small></label>
+          <input id="acres" inputmode="decimal" placeholder="1.5">
+        </div>
       </div>
 
       <span class="sec-label" style="margin-top:30px">You</span>
@@ -201,7 +196,7 @@ footer{text-align:center;color:var(--mute);font-size:.8rem;padding:20px 0 40px;f
         </div>
         <div class="fld full">
           <label for="extra">Anything Else? <small>Optional</small></label>
-          <textarea id="extra" class="short" placeholder="Updates, quirks, recent upgrades, anything you'd mention at a showing. Messy is fine."></textarea>
+          <textarea id="extra" class="short" placeholder="Beds and baths, square footage, price, updates, anything you'd mention at a showing. Messy is fine."></textarea>
           <p class="help"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5"/></svg>Tip:</span> tap the microphone on your keyboard and just talk.</p>
         </div>
       </div>
@@ -343,7 +338,7 @@ $('ptype').addEventListener('change', () => { const other = $('ptype').value ===
 const picked = (groupId, sel) => { const b = $(groupId).querySelector(sel + '[aria-checked="true"]'); return b ? (b.dataset.v || b.textContent.trim()) : ''; };
 function collect() {
   const v = id => $(id).value.trim();
-  return { address: v('address'), property_type: v('ptype') === 'Other' ? (v('ptypeOther') || 'Other') : v('ptype'), beds: v('beds'), baths: v('baths'), sqft: v('sqft'), price: v('price'), acres: v('acres'),
+  return { address: v('address'), property_type: v('ptype') === 'Other' ? (v('ptypeOther') || 'Other') : v('ptype'), acres: v('acres'),
     agent: v('agent'), brokerage: v('brokerage'),
     features: [v('feat1'), v('feat2'), v('feat3')].filter(Boolean),
     area: v('area'), day_to_day: v('daily'), extra: v('extra'), tone: picked('tone', '.tonecard'), signature_line: v('sig'),
