@@ -197,13 +197,13 @@ footer{text-align:center;color:var(--mute);font-size:.8rem;padding:20px 0 40px;f
 
       <span class="sec-label" style="margin-top:30px">How You Want to Sound</span>
       <div class="fgrid">
-        <div class="fld full">
-          <div class="tones" id="tone" role="radiogroup" aria-label="Tone">
-            <button type="button" class="tonecard" role="radio" aria-checked="true" data-v="Warm and Easygoing"><b>Warm and Easygoing</b><span>Like walking a friend through it</span></button>
-            <button type="button" class="tonecard" role="radio" aria-checked="false" data-v="High Energy"><b>High Energy</b><span>Fast, punchy, built for Reels</span></button>
-            <button type="button" class="tonecard" role="radio" aria-checked="false" data-v="Polished"><b>Polished</b><span>Calm and upscale, for luxury listings</span></button>
-            <button type="button" class="tonecard" role="radio" aria-checked="false" data-v="Fun"><b>Fun</b><span>A little personality and humor</span></button>
-          </div>
+        <div class="fld">
+          <label for="tone">Tone</label>
+          <select id="tone"><option value="">Select</option><option>Polished</option><option>High Energy</option><option>Fun</option><option>Skit Style</option><option>Other</option></select>
+        </div>
+        <div class="fld" id="fToneOther" hidden>
+          <label for="toneOther">Describe the Tone</label>
+          <input id="toneOther" placeholder="Calm and cozy, dry humor, country charm...">
         </div>
         <div class="fld full">
           <label for="sig">A Line You Always Say at Showings <small>Optional</small></label>
@@ -339,7 +339,7 @@ function radios(groupId, sel, toggle) {
     b.setAttribute('aria-checked', toggle && was ? 'false' : 'true');
   });
 }
-radios('tone', '.tonecard', false);
+$('tone').addEventListener('change', () => { const other = $('tone').value === 'Other'; $('fToneOther').hidden = !other; if (other) $('toneOther').focus(); });
 radios('sendBy', '.chip', false);
 $('sendBy').addEventListener('click', () => {
   const email = picked('sendBy', '.chip') === 'email', c = $('contact');
@@ -353,7 +353,7 @@ function collect() {
   return { address: v('address'), property_type: v('ptype') === 'Other' ? (v('ptypeOther') || 'Other') : v('ptype'), 
     agent: v('agent'),
     features: v('feats') ? [v('feats')] : [],
-    area: v('area'), day_to_day: v('daily'), extra: v('extra'), tone: picked('tone', '.tonecard'), signature_line: v('sig'),
+    area: v('area'), day_to_day: v('daily'), extra: v('extra'), tone: v('tone') === 'Other' ? (v('toneOther') || '') : v('tone'), signature_line: v('sig'),
     send_by: picked('sendBy', '.chip'), contact: v('contact'),
     company: v('company') };
 }
