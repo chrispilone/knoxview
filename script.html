@@ -205,11 +205,6 @@ footer{text-align:center;color:var(--mute);font-size:.8rem;padding:20px 0 40px;f
           <label for="toneOther">Describe Your Style</label>
           <input id="toneOther" placeholder="Calm and cozy, dry humor, country charm...">
         </div>
-        <div class="fld full">
-          <label for="sig">A Line You Always Say at Showings <small>Optional</small></label>
-          <p class="help">Your catchphrase or sign-off. We'll work it in so it sounds like you.</p>
-          <input id="sig" placeholder="Come see it before someone else does">
-        </div>
       </div>
 
       <span class="sec-label" style="margin-top:30px">Get Your Script</span>
@@ -353,7 +348,7 @@ function collect() {
   return { address: v('address'), property_type: v('ptype') === 'Other' ? (v('ptypeOther') || 'Other') : v('ptype'), 
     agent: v('agent'),
     features: v('feats') ? [v('feats')] : [],
-    area: v('area'), day_to_day: v('daily'), extra: v('extra'), tone: v('tone') === 'Describe My Style' ? (v('toneOther') || '') : v('tone'), signature_line: v('sig'),
+    area: v('area'), day_to_day: v('daily'), extra: v('extra'), tone: v('tone') === 'Describe My Style' ? (v('toneOther') || '') : v('tone'),
     send_by: picked('sendBy', '.chip'), contact: v('contact'),
     company: v('company') };
 }
